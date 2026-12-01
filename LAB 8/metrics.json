@@ -1,0 +1,6 @@
+{
+    "accuracy": 95.2,
+    "loss": 0.18,
+    "latency_ms": 20,
+    "model_size_mb": 3.5
+}

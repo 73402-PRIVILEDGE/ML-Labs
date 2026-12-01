@@ -1,0 +1,43 @@
+import torch
+import torch.nn as nn
+import torch.optim as optim
+
+# Sample neural network
+class SimpleNN(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.fc1 = nn.Linear(10, 16)
+        self.relu = nn.ReLU()
+        self.fc2 = nn.Linear(16, 1)
+
+    def forward(self, x):
+        x = self.relu(self.fc1(x))
+        x = self.fc2(x)
+        return x
+
+# Create model
+model = SimpleNN()
+
+# Dummy training data
+X = torch.randn(100, 10)
+y = torch.randn(100, 1)
+
+# Loss and optimizer
+criterion = nn.MSELoss()
+optimizer = optim.Adam(model.parameters(), lr=0.001)
+
+# Train model
+for epoch in range(10):
+    outputs = model(X)
+    loss = criterion(outputs, y)
+
+    optimizer.zero_grad()
+    loss.backward()
+    optimizer.step()
+
+    print(f"Epoch {epoch+1}, Loss: {loss.item()}")
+
+# Save baseline model
+torch.save(model.state_dict(), "baseline_model.pth")
+
+print("baseline_model.pth created successfully!")
